@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Business Management System - Demo</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c3aed;
+      --radius:12px; font-family: Inter, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#e6eef6;padding:20px;display:flex;justify-content:center;min-height:100vh;flex-direction:column}
+    .wrap{width:100%;max-width:1100px;flex:1;display:flex;flex-direction:column}
+
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    .grid{flex:1;display:grid;grid-template-columns:220px 1fr;gap:16px}
+    nav{background:var(--card);padding:16px;border-radius:var(--radius)}
+    nav a{display:block;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:8px}
+    nav a.active, nav a:hover{background:#1a2235;color:#fff}
+
+    main{background:var(--card);padding:20px;border-radius:var(--radius);min-height:400px}
+    .screen{display:none}
+    .screen.active{display:block}
+
+    footer{text-align:center;color:var(--muted);margin-top:20px;padding:10px 0;font-size:13px;background:#0b1220;border-radius:var(--radius)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">B</div>
+        <h1 style="font-size:16px;margin:0">Business Management System</h1>
+      </div>
+    </header>
+
+    <div class="grid">
+      <nav>
+        <a href="#dashboard" class="active" onclick="showScreen('dashboard', this)">Dashboard</a>
+        <a href="#clients" onclick="showScreen('clients', this)">Clients</a>
+        <a href="#invoices" onclick="showScreen('invoices', this)">Invoices</a>
+        <a href="#reports" onclick="showScreen('reports', this)">Reports</a>
+        <a href="#settings" onclick="showScreen('settings', this)">Settings</a>
+      </nav>
+
+      <main>
+        <div id="dashboard" class="screen active">
+          <h2>Dashboard</h2>
+          <p>Overview of MY business operations will appear here.</p>
+        </div>
+
+        <div id="clients" class="screen">
+          <h2>Clients</h2>
+          <p>Client management screen.</p>
+        </div>
+
+        <div id="invoices" class="screen">
+          <h2>Invoices</h2>
+          <p>Invoice tracking and management screen.</p>
+        </div>
+
+        <div id="reports" class="screen">
+          <h2>Reports</h2>
+          <p>Reports and analytics screen.</p>
+        </div>
+
+        <div id="settings" class="screen">
+          <h2>Settings</h2>
+          <p>System settings and preferences screen.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Business Management System — Built during internship demo
+  </footer>
+
+  <script>
+    function showScreen(id, el){
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
+
